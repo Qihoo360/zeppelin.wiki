@@ -12,7 +12,7 @@
 
 ## Binlog格式
 
-![binlog format](http://i.imgur.com/MZVHGYS.png)
+![binlog format](http://i.imgur.com/ZqIvZAk.png)
 
 如上图所示，一个Binlog文件划分为多个等长的Block，每个Block又包含多个Record，用户的写入请求序列化后写入Record中。Block要求其开头是一条完整的Record的开始，这种安排是为了降低数据损坏的风险，使其最多只丢失一个Block长度的数据。也正是由于这种安排，一条较长的数据可能需要由多个Block共同存储，我们在Record中用Type表示当前的数据是完整数据还是被拆分在不同Block中的其中一条。
 
