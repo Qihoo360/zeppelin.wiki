@@ -1,6 +1,6 @@
 ## 概况
 - [Zeppelin介绍]()
-- [名词解释](wiki/Zeppelin--名词解释)
+- [名词解释](wiki/Zeppelin%E5%90%8D%E8%AF%8D%E8%A7%A3%E9%87%8A)
 
 ## 使用与运维
 - [安装使用](wiki/%E5%AE%89%E8%A3%85%E4%BD%BF%E7%94%A8)
