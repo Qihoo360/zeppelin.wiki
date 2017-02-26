@@ -9,4 +9,4 @@
 ##  设计与实现
 - [Meta Server 设计](wiki/Zeppelin-Meta-Server-%E8%AE%BE%E8%AE%A1)
 - [Data Server 设计](wiki/Zeppelin-Data-Server-%E8%AE%BE%E8%AE%A1)
-- [Sync 设计](wiki/Zeppelin-Sync-设计)
+- [Sync 设计](wiki/Zeppelin-Sync-%E8%AE%BE%E8%AE%A1)
