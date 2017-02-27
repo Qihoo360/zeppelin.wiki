@@ -6,6 +6,9 @@
 - [安装使用](https://github.com/baotiao/zeppelin/wiki/%E5%AE%89%E8%A3%85%E4%BD%BF%E7%94%A8)
 - [命令行工具](https://github.com/baotiao/zeppelin/wiki/Zeppelin-%E5%91%BD%E4%BB%A4%E8%A1%8C%E5%B7%A5%E5%85%B7)
 
+## API Doc
+- [C++ API](https://github.com/baotiao/zeppelin/wiki/Zeppelin-Cpp-API)
+
 ##  设计与实现
 - [Meta Server 设计](https://github.com/baotiao/zeppelin/wiki/Zeppelin-Meta-Server-%E8%AE%BE%E8%AE%A1)
 - [Data Server 设计](https://github.com/baotiao/zeppelin/wiki/Zeppelin-Data-Server-%E8%AE%BE%E8%AE%A1)
