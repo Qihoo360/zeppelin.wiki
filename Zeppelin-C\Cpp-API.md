@@ -63,8 +63,7 @@ int main(int argc, char* argv[]) {
 
 ## Interface
 
-### **Initial**
-
+***
 `Client(const std::string& ip, const int port, const std::string& table);`
 
 **Description**
@@ -87,10 +86,7 @@ int main(int argc, char* argv[]) {
 
 > table has been created
 
-
-
-### **Connect**
-
+***
 `Status Connect()`
 
 **Description**
@@ -103,10 +99,7 @@ int main(int argc, char* argv[]) {
 
 > Status::OK if success
 
-
-
-### **Operation**
-
+***
 `Status Set(const std::string& key, const std::string& value);`
 
 **Description**
@@ -128,7 +121,7 @@ int main(int argc, char* argv[]) {
 > Client already Connect with the cluster
 
 
-
+***
 `Status Get(const std::string& key, std::string* value);`
 
 **Description**
@@ -149,7 +142,7 @@ int main(int argc, char* argv[]) {
 
 > Client already Connect with the cluster
 
-
+***
 
 `Status Delete(const std::string& key);`
 
