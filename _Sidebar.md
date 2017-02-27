@@ -1,5 +1,4 @@
 ## 概况
-- [Zeppelin介绍]()
 - [名词解释](https://github.com/baotiao/zeppelin/wiki/Zeppelin%E5%90%8D%E8%AF%8D%E8%A7%A3%E9%87%8A)
 
 ## 使用与运维
