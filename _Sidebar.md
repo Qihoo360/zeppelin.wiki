@@ -6,8 +6,8 @@
 - [命令行工具](https://github.com/baotiao/zeppelin/wiki/Zeppelin-%E5%91%BD%E4%BB%A4%E8%A1%8C%E5%B7%A5%E5%85%B7)
 
 ## API Doc
-- [C++ API](https://github.com/baotiao/zeppelin/wiki/Zeppelin-Cpp-API)
-- [php API](https://github.com/baotiao/zeppelin/wiki/Zeppelin-php-API)
+- [C++ API](https://github.com/CatKang/zeppelin-client/wiki/Zeppelin-Cpp-API)
+- [php API](https://github.com/CatKang/zeppelin-client/wiki/Zeppelin-php-API)
 
 ##  设计与实现
 - [Meta Server 设计](https://github.com/baotiao/zeppelin/wiki/Zeppelin-Meta-Server-%E8%AE%BE%E8%AE%A1)
