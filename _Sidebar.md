@@ -13,3 +13,6 @@
 - [Meta Server 设计](https://github.com/baotiao/zeppelin/wiki/Zeppelin-Meta-Server-%E8%AE%BE%E8%AE%A1)
 - [Data Server 设计](https://github.com/baotiao/zeppelin/wiki/Zeppelin-Data-Server-%E8%AE%BE%E8%AE%A1)
 - [Sync 设计](https://github.com/baotiao/zeppelin/wiki/Zeppelin-Sync-%E8%AE%BE%E8%AE%A1)
+- [迁移扩容 设计（一）](https://github.com/Qihoo360/zeppelin/wiki/Zeppelin-%E8%BF%81%E7%A7%BB%E6%89%A9%E5%AE%B9%E8%AE%BE%E8%AE%A1%EF%BC%88%E4%B8%80%EF%BC%89)
+- [迁移扩容 设计（二）—— 简单易用 ](https://github.com/Qihoo360/zeppelin/wiki/Zeppelin-%E8%BF%81%E7%A7%BB%E6%89%A9%E5%AE%B9%E8%AE%BE%E8%AE%A1%EF%BC%88%E4%BA%8C%EF%BC%89%E2%80%94%E2%80%94--%E7%AE%80%E5%8D%95%E6%98%93%E7%94%A8)
+
