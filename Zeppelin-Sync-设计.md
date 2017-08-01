@@ -1,6 +1,3 @@
-# Zeppelin Sync 设计
-@(Zeppelin)
-
 ## 背景介绍
 
 1. Zeppelin Node节点之间的数据同步采取异步复制的方式
