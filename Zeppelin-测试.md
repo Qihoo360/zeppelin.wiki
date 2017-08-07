@@ -1,3 +1,4 @@
+
 ## 基础测试
 | 主测试项      | 子测试项 | 预期结果 |
 | :-------- | :------ | :-- |
@@ -18,8 +19,10 @@
 |		| 集群恢复 | Node重新连接，不引起epoch变化 |
 | Node节点Meta节点同时异常 | 部分Meta宕机，Meta集群正常| 同Node节点异常 |
 | 		| 过半数Meta宕机，Meta集群停止服务 | 宕机Node无法正常摘掉，可能仍然作为Master存在 |
+| 		| Meta集群先恢复，Node再回复 | 宕机Node被正常摘掉 |
+|		| Node集群先恢复，Meta再回复 | Node无法加入，知道Meta恢复 |
 
- 
+
 ## 同步测试
 | 主测试项      | 子测试项 | 预期结果 |
 | :-------- | :------ | :-- |
@@ -30,16 +33,29 @@
 | 		| 写入中，旧Master恢复，旧Master偏移量小于新Master | 旧主偏移量被新主fallback, 重新trysync后一段时间恢复，停写后偏移量一致，replinfo中能看到正确的fallback信息，binlog目录不会有多余历史binlog |
 | 		| 写入中，旧Master恢复，旧Master偏移量大于新Master | 旧主偏移量被新主fallback, 重新trysync后一段时间恢复，停写后偏移量一致，replinfo中能看到正确的fallback信息， binlog目录不会有多余历史binlog |
 | 		| 写入中，Master快速重启 | 不引起epoch变化，一段时间后Slave由于lease超时，发起重连，一段时间后恢复，停写后偏移量一致 |
-| 		| 损坏Master Binlog文件，并加入新Slave | 新Slave可以正常同步到数据，停写后偏移量一致 |
-| 快照 | | |
-| 全同步 | | | 
+| 		| 写入中，多节点接连宕机后恢复 | 一段时间后恢复 |
+| 全同步 | addslave增加新副本，binlog位置已经不在 | 正常dump，dbsync，建立主从关系， slave的binlog文件正确删除 | 
+| 		| rsync不成功 | 一段时间后Slave超时重试, 重新建立全同步 |
+| Fallback | Master宕机，epoch变化后很快重启 | offset被新主reset，统计信息可以看到fallback相关 |
+
+
+## 功能测试
+| 主测试项      | 子测试项 | 预期结果 |
+| :-------- | :------ | :-- |
+| 回收站		| Delete Slave | 该节点对应Partition的数据移入对应回收站 |
+|			| Slave完成全同步 | 旧DB被移入回收站 |
+| 			| FlushDB 		| 对应Partition数据移入回收站 |
+| Purge Log | 持续写入数据 | 超过配置数量的binlog被删除 |
+|			|			 | 超过配置时间的binlog被删除 |
+|			| 			 | 被Slave占用的binlog不会被删除 | 
 
 ## 元信息测试
 | 主测试项      | 子测试项 | 预期结果 |
 | :-------- | :------ | :-- |
-| SetMaster |   |  | 
-| AddSlave |   |  | 
-| DeleteSlave |   |  | 
+| SetMaster |  设置节点是从 | 则提升为主，不影响其他表，正常建立主从关系 |
+| 			| 设置节点是Master或Single | 返回错误 |  
+| AddSlave |   | 增加副本，同步数据，不影响其他表 | 
+| DeleteSlave |   | 删除副本，不影响其他表 | 
  
 
 
