@@ -15,7 +15,7 @@ Master Partition的迁移又可以转化为Slave Partition的迁移和切主两�
 
 这个过程中最大的问题是如何**判断数据是否追齐**从而进行两个阶段的切换。
 
-###目前方案
+### 目前方案
 
 - Manager向Meta发送setmaster命令指定Partition的主分片
 - Meta收到命令，将指定Partition置为STUCK状态并增加epoch
