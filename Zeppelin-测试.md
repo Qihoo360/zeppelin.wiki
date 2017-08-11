@@ -72,3 +72,7 @@
 
 
 ## 压力测试
+| 测试项      | 测试方法 | 预期结果 |
+| :-------- | :------ | :-- |
+| 暴力测试 | zeppelin-client/libzp/libzp/example/zp_parallel | |
+| 压力测试 | zeppelin-client/libzp/libzp/tool/zp_benchmark | |
