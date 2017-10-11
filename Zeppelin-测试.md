@@ -1,8 +1,9 @@
-
 ## 基础测试
 | 主测试项      | 子测试项 | 预期结果 |
 | :-------- | :------ | :-- |
-| 创建表  |  |  正常增加表，同一个Parition的不同副本在不同机器 |
+| 创建表  |  新表 |  正常增加表，同一个Parition的不同副本在不同机器 |
+|   | 已存在表 |  返回已经存在 |
+| 删除表  |  |  正常删除表，表的数据删除到回收站 |
 | Node节点异常 | Slave宕机 |  集群epoch不增加，对应Master一直重复尝试发送Binlog |
 |		| Slave 恢复 | 正常恢复主从关系|
 |       | Slave快速重启 | epoch不增加，正常恢复主从关系 |
@@ -21,6 +22,7 @@
 | 		| 过半数Meta宕机，Meta集群停止服务 | 宕机Node无法正常摘掉，可能仍然作为Master存在 |
 | 		| Meta集群先恢复，Node再回复 | 宕机Node被正常摘掉 |
 |		| Node集群先恢复，Meta再回复 | Node无法加入，知道Meta恢复 |
+| 选主		| Master Down， 多个slave | binlog最长slave选成新主 |
 
 
 ## 同步测试
@@ -43,8 +45,9 @@
 | 主测试项      | 子测试项 | 预期结果 |
 | :-------- | :------ | :-- |
 | 回收站		| Delete Slave | 该节点对应Partition的数据移入对应回收站 |
-|			| Slave完成全同步 | 旧DB被移入回收站 |
-| 			| FlushDB 		| 对应Partition数据移入回收站 |
+|			| Slave完成全同步 | 旧DB被移入回收站obsolete |
+| 			| FlushDB 		| 对应Partition数据移入回收站 obsolete |
+| 			| 删除表 		| 对应Partition数据移入回收站 |
 | Purge Log | 持续写入数据 | 超过配置数量的binlog被删除 |
 |			|			 | 超过配置时间的binlog被删除 |
 |			| 			 | 被Slave占用的binlog不会被删除 | 
@@ -54,9 +57,17 @@
 | :-------- | :------ | :-- |
 | SetMaster |  设置节点是从 | 则提升为主，不影响其他表，正常建立主从关系 |
 | 			| 设置节点是Master或Single | 返回错误 |  
-| AddSlave |   | 增加副本，同步数据，不影响其他表 | 
-| DeleteSlave |   | 删除副本，不影响其他表 | 
- 
+| AddSlave | 增加是新节点切不在该parititon中  | 增加副本，同步数据，不影响其他表 | 
+|  | 增加节点不存在  | 阻止，返回错误 |
+|  | 增加节点已经是主  | 阻止，返回错误 |
+|  | 增加节点已经是从  | 阻止，返回错误 |
+| DeleteSlave | 删除是Slave | 删除副本，不影响其他表 | 
+|  |  删除是Master | 阻止并返回错误 |
+| | 已有Migrate任务 | 阻止并返回错误|
+| Migrate | 通过Expand或Shrink开始Migrate任务 | 正常开始，运行，按预期完成迁移后结束，通过MetaStatus可以看到状态|
+| | 已有在运行的Migrate任务 | 阻止并返回错误 |
+| | 已经存在的node | 阻止并返回错误 |
+| CacleMigrate | 取消已有的Migrate任务| |
 
 
 
