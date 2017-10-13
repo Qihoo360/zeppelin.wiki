@@ -1,3 +1,4 @@
+# Zeppelin 测试
 ## 基础测试
 | 主测试项      | 子测试项 | 预期结果 |
 | :-------- | :------ | :-- |
@@ -67,8 +68,10 @@
 | Migrate | 通过Expand或Shrink开始Migrate任务 | 正常开始，运行，按预期完成迁移后结束，通过MetaStatus可以看到状态|
 | | 已有在运行的Migrate任务 | 阻止并返回错误 |
 | | 已经存在的node | 阻止并返回错误 |
-| CacleMigrate | 取消已有的Migrate任务| |
-
+| | 源节点不负责对应partition | skip diff |
+|| 目的节点已经负责对应的parititon | skip diff |
+| CacleMigrate | 有Migrate任务| migrate任务退出|
+| | 没有Migrate任务| 阻止并返回错误 |
 
 
 
