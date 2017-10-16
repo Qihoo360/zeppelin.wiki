@@ -76,4 +76,4 @@ Notice：当前要求trash_path与data_path在同一文件系统下
 
 
 ## 配置实例：
-![容量集群](https://github.com/Qihoo360/zeppelin/wiki/Zeppelin-%E9%85%8D%E7%BD%AE%E5%AE%9E%E4%BE%8B-%E2%80%94%E2%80%94-%E5%AE%B9%E9%87%8F%E9%9B%86%E7%BE%A4)
+[容量集群](https://github.com/Qihoo360/zeppelin/wiki/Zeppelin-%E9%85%8D%E7%BD%AE%E5%AE%9E%E4%BE%8B-%E2%80%94%E2%80%94-%E5%AE%B9%E9%87%8F%E9%9B%86%E7%BE%A4)
