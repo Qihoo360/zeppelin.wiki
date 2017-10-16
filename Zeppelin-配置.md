@@ -1,5 +1,3 @@
-## Meta 配置说明：
-
 ## 共有配置说明：
 **meta_addr** : xx.xx.xx.xx/xxxx,xx.xx.xx.xx/xxxx,xx.xx.xx.xx/xxxx
 说明：Meta节点地址，多个meta地址用逗号分隔，node会选在其中一个连接，并在出错时自动尝试其他，ip和port之间用斜杠分隔。
@@ -56,17 +54,17 @@ Notice：当前要求trash_path与data_path在同一文件系统下
 **slowlog_slower_than** : 默认-1，可配区间[-1, 10000000]
 说明：满日志阈值，单位us，超过配置时间的单条操作会打印一条warning级别的满日志，设置为-1时不打印慢日志
 
-**db_write_buffer_size** : 默认256 * 1024（MB），设置区间[4096, 10485760]
+**db_write_buffer_size** : 默认256 * 1024（KB），设置区间[4096, 10485760]
 说明：partition的rocksdb引擎的memtable大小
 > Larger values increase performance, especially during bulk loads.
 > so you may wish to adjust this parameter to control memory usage.
 > Also, a larger write buffer will result in a longer recovery time
 > the next time the database is opened.
 
-**db_max_write_buffer_**:  默认20 * 1024 * 1024（MB），可配区间[1048576, 524288000]
+**db_max_write_buffer_**:  默认20 * 1024 * 1024（KB），可配区间[1048576, 524288000]
 说明：所有partition的rocksdb引擎的最大memtable大小，包括active和imutable，可以根据实际的内存大小进行配置
 
-**db_target_file_size_base** : 默认256 * 1024（MB），可配区间[4096, 10485760]
+**db_target_file_size_base** : 默认256 * 1024（KB），可配区间[4096, 10485760]
 说明：partition的rocksdb引擎单个sst文件大小，大文件会导致每次Compaction时候可能会有更多的下层数据需要做Compaction，而小文件能更精确的覆盖下层文件。但同时总的IO开销，小文件会更多。所以是个变大的波峰波谷为多个小波峰波谷但增加开销的权衡问题。另外大文件可以减少文件数
 
 **db_max_open_files** : 默认4096
