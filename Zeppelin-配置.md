@@ -73,3 +73,7 @@ Notice：当前要求trash_path与data_path在同一文件系统下
 **db_block_size** : 默认16（KB），可配区间[4, 10485760]
 说明：partition的rocksdb引擎的block大小
 > RocksDB packs user data in blocks. When reading a key-value pair from a table file, an entire block is loaded into memory. Block size is 4KB by default. Each table file contains an index that lists offsets of all blocks. Increasing block_size means that the index contains fewer entries (since there are fewer blocks per file) and is thus smaller. Increasing block_size decreases memory usage and space amplification, but increases read amplification.
+
+
+## 配置实例：
+![容量集群](https://github.com/Qihoo360/zeppelin/wiki/Zeppelin-%E9%85%8D%E7%BD%AE%E5%AE%9E%E4%BE%8B-%E2%80%94%E2%80%94-%E5%AE%B9%E9%87%8F%E9%9B%86%E7%BE%A4)
