@@ -72,6 +72,10 @@
 || 目的节点已经负责对应的parititon | skip diff |
 | CacleMigrate | 有Migrate任务| migrate任务退出|
 | | 没有Migrate任务| 阻止并返回错误 |
+| RemoveNodes | 目的节点还负责某些表 | 阻止并返回错误 |
+| | 目的节点不存在 | 继续 |
+| | 目的节点在线 | 阻止并返回错误 |
+| | 目的节点下线了并不负责任何table | 从Meta中尝试移除该node并返回结果
 
 
 
