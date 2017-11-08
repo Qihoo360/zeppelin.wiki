@@ -11,8 +11,11 @@ zeppelin的管理端命令行工具zp_manager，提供对集群的数据访问�
 > CREATETABLE $table_name host_list_file
 ```
 例：
+
+[hostlist.example](https://github.com/Qihoo360/zeppelin-client/blob/master/manager/hostlist.example)
+
 ```
-> CREATETABLE test hostlist.example # 根据节点分布信息表[hostlist.example](https://github.com/Qihoo360/zeppelin-client/blob/master/manager/hostlist.example)创建名为test的Table
+> CREATETABLE test hostlist.example # 根据节点分布信息表hostlist.example创建名为test的Table
 ```
 
 #### 查看元信息
