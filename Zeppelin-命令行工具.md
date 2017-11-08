@@ -8,11 +8,11 @@ zeppelin的管理端命令行工具zp_manager，提供对集群的数据访问�
 
 #### 建表
 ```
-> create $table_name $paritition_count
+> CREATETABLE $table_name host_list_file
 ```
 例：
 ```
-> create test 16 # 创建名为test的Table，其中分配16个partition
+> CREATETABLE test hostlist.example # 根据节点分布信息表[hostlist.example](https://github.com/Qihoo360/zeppelin-client/blob/master/manager/hostlist.example)创建名为test的Table
 ```
 
 #### 查看元信息
