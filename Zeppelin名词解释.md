@@ -20,5 +20,5 @@ metanode 组成了metaserver. 一般一个机器运行一个metanode.
 一个datanode 就是一个运行的进程, 这个进程会对应一块磁盘. 一个机器上面会运行多个datanode.
 
 ## partition:  
-对所有的数据进行一致性Hash以后, 每一个key 会对应一个唯一的partition.  一个datanode 里面会有多个partition. 
+对所有的数据Hash以后, 每一个key 会对应一个唯一的partition.  一个datanode 里面会有多个partition. 
 
