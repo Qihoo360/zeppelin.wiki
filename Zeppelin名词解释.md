@@ -8,7 +8,7 @@ region 是zeppelin 的集群单位.  region 可以是在一个机房内部的多
 metaserver 是负责维护集群元信息的集群, metaserver 由多个metanode 组成, metaserver 底下通过raft 协议进行数据的同步
 
 ## dataserver: 
-dataserver  是真实写入数据的集群, dataserver 由多个datanode 组成. dataserver 会通过一致性Hash 算法讲数据分到多个分片
+dataserver  是真实写入数据的集群, dataserver 由多个datanode 组成. dataserver 会通过一致性Hash 算法将数据分到多个分片
 
 ## table: 
 table 是一个业务的最小单元. 一个业务的一个存储需求对应一个table
