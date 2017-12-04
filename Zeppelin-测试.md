@@ -15,7 +15,8 @@
 | 	    | 多节点宕机恢复 |  恢复 |
 | Meta节点异常 | Slave宕机 | 集群正常，Node连接重新连接 |
 |		| Slave恢复 | 恢复 |
-| 		| Master宕机 | 重新选主，元信息恢复 |
+| 		| Master宕机 超过Leader Timeout | 重新选主，元信息恢复 |
+| 		| Master宕机 不到Leader Timeout | 不发生切主 |
 | 		| Master恢复 | 以Slave的角色重新加入 |
 |		| 过半数Meta宕机 | Meta集群停止服务，已连接Node的请求不受影响 |
 |		| 集群恢复 | Node重新连接，不引起epoch变化 |
