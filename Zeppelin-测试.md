@@ -85,6 +85,7 @@
 | :-------- | :------ | :-- |
 | 同步接口测试  | zeppelin-client/tools/zp_parade | 五种同步接口在合理时间内正常完成 |
 | 异步接口测试  | zeppelin-client/libzp/libzp/example/zp_async | 结果正常 |
+| Table store接口测试  | zeppelin-client/libzp/libzp/example/zp_table | 结果正常 |
 | 接口超时测试 | zeppelin-client/libzp/libzp/example/zp_timeout | 给出不同timeout，正常反应 |
 | 链接数测试 | zeppelin-client/libzp/libzp/example/zp_mget | 过程中观察与node建立的链接，被node超时断开后应该能正常销毁并重建 |
 | 内存溢出测试 | valgrind 执行zp_parade | 无溢出 |
