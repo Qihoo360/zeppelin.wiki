@@ -77,6 +77,8 @@
 | | 目的节点不存在 | 继续 |
 | | 目的节点在线 | 阻止并返回错误 |
 | | 目的节点下线了并不负责任何table | 从Meta中尝试移除该node并返回结果
+| AddMetaNode |  | meta，node及client获得新的meta集群信息，并重写meta_add配置|
+| RemoveMetaNode |   | meta，node及client获得新的meta集群信息，并重写meta_add配置，被删除节点自动退出|
 
 
 
