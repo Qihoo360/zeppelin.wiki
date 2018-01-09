@@ -32,6 +32,12 @@ Notice：当前要求trash_path与data_path在同一文件系统下
 **floyd_append_entries_count_once**，默认128
 说明：flyd单次append entry的最多entry个数
 
+**stuck_offset_dist**, 默认100KB
+说明：migrate时，当主从offset在多少之内时阻写
+
+**migrate_count_once**, 默认2
+说明：同时Migrate的任务个数
+
 ## Node 配置说明
 **enable_data_delete** : true
 说明：该选项设置为true，删除table或partition时会将实际数据移入trash_path，设置为false时，仅仅是在逻辑上删除，实际数据保留不变
@@ -53,6 +59,9 @@ Notice：当前要求trash_path与data_path在同一文件系统下
 
 **slowlog_slower_than** : 默认-1，可配区间[-1, 10000000]
 说明：满日志阈值，单位us，超过配置时间的单条操作会打印一条warning级别的满日志，设置为-1时不打印慢日志
+
+**slowdown_delay_radio**: 默认60%，可配区间[1%, 100%]
+说明：当Parition进入Slowdown状态后，有多少百分比的用户请求被拒绝并返回kWait，从而来延缓客户端请求
 
 **db_write_buffer_size** : 默认256 * 1024（KB），设置区间[4096, 10485760]
 说明：partition的rocksdb引擎的memtable大小
